@@ -37,9 +37,10 @@
   const videoUrl = ref('')
   const isAdmin = true
 
-  function showVideo(data) {
+  async function showVideo(data) {
     const item = bosco.videos['a'][data.index]
-    videoUrl.value = item.largeURL
+    // videoUrl.value = item.largeURL
+    videoUrl.value = await bosco.loadVideo(item.value)
     videoVisible.value = true
   }
 

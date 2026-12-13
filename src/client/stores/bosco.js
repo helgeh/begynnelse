@@ -85,9 +85,9 @@ export const useBoscoStore = defineStore('bosco', () => {
       const files = await service.getVidList()
       videoUrls.value[sections.value[i]] = []
       for (let j = 0; j < files.length; j++) {
-        const url = await loadVideo(files[j].value)
-        files[j].thumbnailURL = url
-        files[j].largeURL = url
+        // const url = await loadVideo(files[j].value)
+        // files[j].thumbnailURL = url
+        // files[j].largeURL = url
         videoUrls.value[sections.value[i]].push(files[j])
       }
       tot += files.length
@@ -109,6 +109,7 @@ export const useBoscoStore = defineStore('bosco', () => {
   return {
     fetchImages,
     fetchVideos,
+    loadVideo,
     destroyImages,
     destroyVideos,
     sections,
