@@ -13,6 +13,8 @@ dist-ssr
 *.local
 .env
 
+priv/*
+
 src/server/db/*.db
 src/server/db/*.db-*
 

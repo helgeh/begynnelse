@@ -12,6 +12,8 @@ import PodPlayer from '../pages/PodPlayer.vue'
 import AboutPage from '../pages/AboutPage.vue'
 import VideoPage from '../pages/VideoPage.vue'
 import PppPage from '../pages/PppPage.vue'
+import PppiPage from '../pages/PppiPage.vue'
+import PppvPage from '../pages/PppvPage.vue'
 import NotFoundPage from '../pages/NotFoundPage.vue'
 
 import { useUserStore } from '../stores'
@@ -54,7 +56,9 @@ const routes = [
   { path: '/verify', name: 'verify', component: VerifyEmailPage },
   { path: '/mira', name: 'mira', component: MiraMull },
   { path: '/player', name: 'player', component: PodPlayer },
-  { path: '/ppp', name: 'ppp', component: PppPage, meta: { requiresAuth: true } },
+  { path: '/oldppp', name: 'oldppp', component: PppPage, meta: { requiresAuth: true } },
+  { path: '/ppp', name: 'ppp', component: PppiPage, meta: { requiresAuth: true } },
+  { path: '/vvv', name: 'vvv', component: PppvPage, meta: { requiresAuth: true } },
   { path: '/about', name: 'about', component: AboutPage },
 ]
 

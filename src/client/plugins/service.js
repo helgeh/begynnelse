@@ -18,7 +18,7 @@ import GreeterPanel from '../components/GreeterPanel.vue'
 import LoginPanel from '../components/LoginPanel.vue'
 import CatTax from '../components/CatTax.vue'
 
-const addAuthHeader = (data) => {
+export const addAuthHeader = (data) => {
   data = data || {}
   data.headers = data.headers || {}
   const token = localStorage.getItem('mitt-merke')
@@ -101,6 +101,66 @@ export default {
           .catch(err => {
             // console.error(err)
           }),
+
+      getImgList: () =>
+        fetch('/imglist', addAuthHeader())
+          .then((res) => res.json())
+          .catch(err => {
+            // console.error(err)
+          }),
+
+      getImgContents: (folder) =>
+        fetch(`/imglist/${folder}`, addAuthHeader())
+          .then((res) => res.json())
+          .then((json) =>
+            json.files.map((file) => {
+              return {
+                key: Date.now(),
+                text: file.fileName,
+                value: file.path,
+                largeURL: file.path,
+                thumbnailURL: file.path,
+                width: file.width,
+                height: file.height,
+              }
+            }),
+          )
+          .catch(err => {
+            // console.error(err)
+          }),
+
+      getVidList: () =>
+        fetch('/vidlist/a', addAuthHeader())
+          .then((res) => res.json())
+          .then((json) =>
+            json.files.map((file) => {
+              return {
+                key: Date.now(),
+                text: file.fileName,
+                value: file.path,
+              }
+            }),
+          ),
+
+      // getVidContents: (folder) =>
+      //   fetch(`/imglist/${folder}`, addAuthHeader())
+      //     .then((res) => res.json())
+      //     .then((json) =>
+      //       json.files.map((file) => {
+      //         return {
+      //           key: Date.now(),
+      //           text: file.fileName,
+      //           value: file.path,
+      //           largeURL: file.path,
+      //           thumbnailURL: file.path,
+      //           width: file.width,
+      //           height: file.height,
+      //         }
+      //       }),
+      //     )
+      //     .catch(err => {
+      //       // console.error(err)
+      //     }),
 
       miraSay: (data) => {
         return new Promise((resolve, reject) => {

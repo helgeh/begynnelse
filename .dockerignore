@@ -3,6 +3,7 @@ npm-debug.log
 .vscode
 public/zips/*
 uploads/*
+priv/*
 dist
 
 src/server/db/*.db
